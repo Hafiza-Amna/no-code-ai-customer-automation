@@ -1,199 +1,248 @@
-# No-Code AI Customer Message Automation
+# 🤖 No-Code AI Customer Message Automation
 
-> **Week 5 — Generative AI & Prompt Engineering**  
-> No-Code AI Automation — Connect AI to a Real Workflow
-
----
-
-## Project Overview
-
-This project is a no-code AI automation pipeline built with **n8n** and **Google Sheets**. It automatically analyzes incoming customer messages, classifies them into a relevant category, and generates a concise AI-powered summary — all without writing a single line of application code.
-
-The goal is to demonstrate how Generative AI and prompt engineering can be embedded directly into business workflows to reduce manual effort and accelerate response times.
+> An intelligent, no-code automation that analyzes incoming customer messages using an AI Agent, generates a category and concise summary, and stores the results back into Google Sheets — all without writing a single line of code.
 
 ---
 
-## Problem Statement
+## 📌 Project Overview
 
-Customer support teams often receive a high volume of messages every day. Manually reading, categorizing, and summarizing each message is:
-
-- **Time-consuming** — agents spend valuable time on repetitive triage tasks.
-- **Inconsistent** — different people may categorize the same message differently.
-- **Slow to scale** — as volume grows, manual processing becomes a bottleneck.
-
-Without automation, critical issues (e.g., refund requests, damaged goods) can go unnoticed or be misrouted, leading to poor customer experience.
+This project demonstrates a fully automated customer message processing pipeline built using **n8n** and **Google Sheets**. Whenever a new customer message is added to a Google Sheet, the workflow automatically triggers an AI Agent powered by **Groq** that reads the message, classifies it into a relevant category, and produces a clear, concise summary. The output is then written back to Google Sheets for easy tracking and review.
 
 ---
 
-## Solution
+## ❗ Problem Statement
 
-By connecting **Google Sheets** to an **AI Agent** via **n8n**, this workflow automates the entire triage process:
+Customer support teams receive a high volume of messages daily. Manually reading, categorizing, and summarizing each message is:
 
-1. A new customer message is entered into a Google Sheet.
-2. n8n detects the new row automatically via a trigger.
-3. The AI Agent reads the message and applies prompt engineering to generate:
-   - A **Category** (e.g., Replacement, Refund, Complaint)
-   - A short **AI Summary** of the customer's issue
-4. The results are written back into the same Google Sheet.
+- **Time-consuming** — agents spend hours triaging repetitive messages
+- **Inconsistent** — human categorization varies by individual
+- **Unscalable** — volume grows faster than team capacity
 
-This eliminates manual reading and categorization — the AI handles it instantly and consistently.
+There is a clear need for an automated, intelligent system that can handle this triage instantly and accurately.
 
 ---
 
-## Workflow
+## ✅ Solution
 
-```
-Google Sheets Trigger
-        ↓
-Customer Data (raw message from the new row)
-        ↓
-AI Agent (analyzes message using a structured prompt)
-        ↓
-Category + AI Summary (generated output)
-        ↓
-Google Sheets (results written back to the sheet)
-```
+A no-code AI automation workflow built with **n8n** that:
 
-### Step-by-Step Explanation
+1. **Triggers automatically** when a new row is added to Google Sheets
+2. **Passes the customer message** to an AI Agent
+3. **Generates a category and a concise summary** using Generative AI
+4. **Writes the results back** to Google Sheets instantly
+
+No server setup, no manual intervention, no code.
+
+---
+
+## ⚙️ How It Works
 
 | Step | Node | Description |
 |------|------|-------------|
-| 1 | **Google Sheets Trigger** | Monitors the Google Sheet for new rows. When a new customer message is added, the workflow is triggered automatically. |
-| 2 | **Customer Data** | Extracts the customer message text from the newly added row for processing. |
-| 3 | **AI Agent** | Sends the customer message to a Generative AI model with a carefully engineered prompt. The AI returns a category and a one-sentence summary. |
-| 4 | **Google Sheets** | Writes the AI-generated Category and AI Summary back into the corresponding row of the Google Sheet. |
+| 1 | **Google Sheets Trigger** | Detects when a new row (`rowAdded` event) is added to the sheet |
+| 2 | **AI Agent** | Receives the customer message and processes it using an LLM |
+| 3 | **Groq Chat Model** | The underlying language model (Groq) powering the AI Agent |
+| 4 | **Append Row in Sheet** | Temporarily stores the AI output |
+| 5 | **Edit Fields** | Formats and structures the category and summary data |
+| 6 | **Append Row in Sheet1** | Writes the final results back to Google Sheets |
 
 ---
 
-## Technologies Used
+## 🔄 Workflow
+
+```
+Google Sheets Trigger  (rowAdded)
+         │
+         ▼
+     AI Agent  ◄──── Groq Chat Model
+         │
+         ▼
+  Append Row in Sheet
+         │
+         ▼
+    Edit Fields
+         │
+         ▼
+ Append Row in Sheet1
+```
+
+The workflow processes **3 customer messages** end-to-end in a single execution run, as shown in the n8n execution logs (3 items at each node).
+
+---
+
+## 🛠️ Technologies Used
 
 | Technology | Role |
-|---|---|
-| **n8n** | No-code workflow automation platform that orchestrates all steps |
-| **Google Sheets** | Used as both the input source (customer messages) and output destination (results) |
-| **AI Agent** | n8n's built-in AI Agent node that interfaces with a Generative AI model |
-| **Generative AI** | Powers the natural language understanding and text generation |
-| **Prompt Engineering** | Structured prompts guide the AI to produce consistent, accurate categories and summaries |
-| **No-Code Automation** | The entire workflow is built visually — no custom application code required |
+|------------|------|
+| **n8n** | No-code workflow automation platform |
+| **Google Sheets** | Data input (customer messages) and output (results) |
+| **AI Agent (n8n)** | Orchestrates the AI processing step |
+| **Groq Chat Model** | Large Language Model for category and summary generation |
+| **Generative AI** | Core AI capability for text understanding and generation |
+| **Prompt Engineering** | Crafted prompts to extract category and summary reliably |
+| **No-Code Automation** | End-to-end pipeline with zero custom code |
 
 ---
 
-## AI Processing
+## 🧠 AI Processing
 
-When the AI Agent node receives the customer message, it uses a structured prompt to instruct the model to return exactly two pieces of information:
+The AI Agent uses a carefully crafted prompt to:
 
-- **Category** — A short label that classifies the type of issue (e.g., `Replacement`, `Refund`, `Complaint`, `Inquiry`).
-- **AI Summary** — A single concise sentence describing what the customer wants and why.
+- **Understand** the customer's message and intent
+- **Classify** the message into a relevant category (e.g., `Refund`, `Replacement`)
+- **Summarize** the message into one clear, actionable sentence
 
-Prompt engineering ensures the AI output is consistent and structured, making it easy to parse and write back to Google Sheets.
-
----
-
-## Test Cases
-
-The following test cases were used to validate the workflow:
-
-| # | Customer Message | Category | AI Summary |
-|---|---|---|---|
-| 1 | "My order arrived damaged and I want a replacement." | Replacement | Customer wants a replacement because the order arrived damaged. |
-| 2 | "I received the wrong product in my order. Please arrange a replacement as soon as possible." | Replacement | Customer received the wrong product and requests a replacement. |
-| 3 | "I was charged twice for the same order. Please check and refund the extra payment." | Refund | Customer was charged twice for the same order and requests a refund of the extra payment. |
+The prompt is engineered to return consistent, structured outputs that can be directly written back to Google Sheets.
 
 ---
 
-## Results
+## 🧪 Test Cases
 
-The workflow successfully processes customer messages end-to-end. Upon adding a new message to the Google Sheet:
+The workflow was validated against the following real customer messages:
 
-- The AI Agent correctly identifies the **category** of the issue.
-- A concise and accurate **AI summary** is generated.
-- Both results are automatically written back to Google Sheets within seconds.
+### Test Case 1 — Damaged Order
 
-The three test cases above all produced accurate categories and summaries, confirming that the prompt engineering approach is effective for this use case.
-
----
-
-## Setup Instructions
-
-Follow these steps to run this workflow in your own n8n instance:
-
-### Prerequisites
-
-- An active [n8n](https://n8n.io/) instance (cloud or self-hosted)
-- A Google account with access to Google Sheets
-- An AI provider API key (e.g., OpenAI, Google Gemini, or another supported model)
-
-### Steps
-
-1. **Import the Workflow**
-   - Open your n8n instance.
-   - Go to **Workflows → Import from File**.
-   - Upload `workflow/workflow.json` from this repository.
-
-2. **Connect Google Sheets**
-   - In n8n, go to **Credentials → Add Credential → Google Sheets OAuth2 API**.
-   - Follow the OAuth flow to connect your Google account.
-   - Update the Google Sheets Trigger node and the output Google Sheets node to point to your own spreadsheet.
-
-3. **Connect your AI Credential**
-   - Go to **Credentials → Add Credential** and select your AI provider (e.g., OpenAI API).
-   - Enter your API key.
-   - Update the AI Agent node to use the new credential.
-
-4. **Configure the Google Sheet**
-   - Create a Google Sheet with at least the following columns:
-     - `Customer Message` — where you will paste incoming messages
-     - `Category` — where the AI output will be written
-     - `AI Summary` — where the AI summary will be written
-
-5. **Activate the Workflow**
-   - Toggle the workflow to **Active** in n8n.
-   - Add a new customer message to your Google Sheet.
-   - The workflow will trigger automatically and populate the Category and AI Summary columns.
-
-> **Security Note:** Never commit your Google credentials, API keys, OAuth tokens, or any secrets to this repository.
+| Field | Value |
+|-------|-------|
+| **Message** | *"My order arrived damaged and I want a replacement."* |
+| **Category** | `Replacement` |
+| **AI Summary** | *"Customer wants a replacement because the order arrived damaged."* |
 
 ---
 
-## Project Structure
+### Test Case 2 — Wrong Product
+
+| Field | Value |
+|-------|-------|
+| **Message** | *"I received the wrong product in my order. Please arrange a replacement as soon as possible."* |
+| **Category** | `Replacement` |
+| **AI Summary** | *"Customer received the wrong product and requests a replacement."* |
+
+---
+
+### Test Case 3 — Double Charge
+
+| Field | Value |
+|-------|-------|
+| **Message** | *"I was charged twice for the same order. Please check and refund the extra payment."* |
+| **Category** | `Refund` |
+| **AI Summary** | *"Customer was charged twice for the same order and requests a refund of the extra payment."* |
+
+---
+
+## 📊 Results
+
+All 3 test messages were processed successfully in a single workflow execution:
+
+- ✅ Categories correctly identified (`Replacement` × 2, `Refund` × 1)
+- ✅ AI summaries are concise, accurate, and actionable
+- ✅ Results written back to Google Sheets automatically
+- ✅ 3 items processed at every node (confirmed in n8n execution logs)
+
+---
+
+## 📸 Screenshots
+
+### n8n Workflow
+![n8n Workflow](screenshots/workflow.png)
+
+### Google Sheets
+![Google Sheets](screenshots/google-sheet.png)
+
+### AI Output
+![AI Output](screenshots/ai-output.png)
+
+---
+
+## 🎥 Demo Video
+
+[🎥 Watch the Demo Video on LinkedIn](https://www.linkedin.com/feed/update/urn:li:ugcPost:7495796650049765377/)
+
+---
+
+## 📁 Project Structure
 
 ```
 no-code-ai-customer-automation/
 │
-├── README.md                   # Project documentation (this file)
+├── README.md                      # Project documentation (this file)
 │
 ├── workflow/
-│   └── workflow.json           # Exported n8n workflow (import this into n8n)
+│   └── workflow.json              # Exported n8n workflow (import to reproduce)
 │
 ├── screenshots/
-│   ├── workflow.png            # Screenshot of the n8n workflow canvas
-│   ├── google-sheet.png        # Screenshot of the Google Sheet with results
-│   └── ai-output.png           # Screenshot of AI-generated output
+│   ├── workflow.png               # n8n workflow canvas screenshot
+│   ├── google-sheet.png           # Google Sheets input/output screenshot
+│   └── ai-output.png             # AI-generated category & summary screenshot
 │
 └── demo/
-    └── demo-video-link.txt     # Link to the LinkedIn demo video
+    └── demo-video-link.txt        # Link to the LinkedIn demo video
 ```
 
 ---
 
-## Demo Video
+## 🚀 Setup Instructions
 
-▶️ [Demo Video](YOUR_LINK_HERE)
+Follow these steps to reproduce the workflow in your own n8n instance:
+
+### Prerequisites
+
+- An [n8n](https://n8n.io/) account (cloud or self-hosted)
+- A **Google account** with access to Google Sheets
+- A **Groq API key** (free tier available at [groq.com](https://groq.com))
+
+### Steps
+
+1. **Clone or download this repository**
+   ```bash
+   git clone https://github.com/your-username/no-code-ai-customer-automation.git
+   ```
+
+2. **Import the workflow into n8n**
+   - Open your n8n instance
+   - Go to **Workflows → Import from File**
+   - Select `workflow/workflow.json`
+
+3. **Configure Google Sheets credentials**
+   - In n8n, go to **Credentials → Add Credential → Google Sheets OAuth2**
+   - Follow the OAuth flow to connect your Google account
+   - Update the trigger and output nodes to point to your Google Sheet
+
+4. **Configure Groq credentials**
+   - In n8n, go to **Credentials → Add Credential → Groq**
+   - Enter your Groq API key
+   - Assign the credential to the **Groq Chat Model** node
+
+5. **Set up your Google Sheet**
+   - Create a sheet with at least a **Customer Message** column
+   - Add a few test messages to trigger the workflow
+
+6. **Activate the workflow**
+   - Toggle the workflow to **Active** in n8n
+   - Add a new row to your Google Sheet and watch the automation run
+
+> ⚠️ **Security Note:** Never commit API keys, OAuth tokens, or credentials to this repository. Use n8n's built-in credential manager to store sensitive information securely.
 
 ---
 
-## Assignment Information
+## 📋 Assignment Information
 
-- **Course:** Generative AI & Prompt Engineering
-- **Week:** 5
-- **Assignment:** No-Code AI Automation — Connect AI to a Real Workflow
+This project was completed as part of an assignment demonstrating practical skills in:
+
+- No-code workflow automation using n8n
+- AI Agent design and orchestration
+- Prompt engineering for structured AI output
+- Integration of Google Sheets as a data layer
+- End-to-end automation pipeline design
 
 ---
 
-## Author
+## 👩‍💻 Author
 
 **Hafiza Amna Naseem**
 
+- 🔗 [LinkedIn Demo Post](https://www.linkedin.com/feed/update/urn:li:ugcPost:7495796650049765377/)
+
 ---
 
-*This project was built as part of a structured learning program on Generative AI and No-Code Automation.*
+*Built with ❤️ using n8n, Google Sheets, and Generative AI — zero code required.*
