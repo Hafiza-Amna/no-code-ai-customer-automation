@@ -1,0 +1,19 @@
+Demo Video — No-Code AI Customer Message Automation
+=====================================================
+
+LinkedIn Demo Video URL:
+YOUR_LINK_HERE
+
+Instructions:
+-------------
+1. Record a short screen recording demonstrating the workflow in action:
+   - Show the n8n workflow canvas.
+   - Add a test customer message to Google Sheets.
+   - Show the workflow executing in n8n.
+   - Show the AI-generated Category and AI Summary appearing in Google Sheets.
+
+2. Upload the recording to LinkedIn as a post or video.
+
+3. Copy the post/video URL and replace "YOUR_LINK_HERE" above.
+
+4. Also update the Demo Video section in README.md with the same URL.
